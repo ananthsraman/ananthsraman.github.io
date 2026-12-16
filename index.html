@@ -4,208 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ananth Raman</title>
-<meta name="description" content="Ananth Raman studies computer science at Columbia and trumpet at Juilliard. Learning theory research, projects, and performances.">
+<meta name="description" content="Ananth Raman studies computer science at Columbia University and trumpet at The Juilliard School. Research in learning theory.">
 <meta property="og:title" content="Ananth Raman">
-<meta property="og:description" content="Computer science at Columbia, trumpet at Juilliard.">
+<meta property="og:description" content="Computer science at Columbia University, trumpet at The Juilliard School.">
 <meta property="og:image" content="https://ananthsraman.github.io/headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script>
-  // Set the lights before first paint so there is no flash.
-  try { if (localStorage.getItem('house') === 'down') document.documentElement.classList.add('dark'); } catch (e) {}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23edebe4'/%3E%3Crect x='16' width='16' height='32' fill='%230e0e0d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=4">
+<noscript><style>body{overflow:auto}.stage,.half,.inner{position:static!important;width:auto!important;height:auto!important}.room{opacity:1!important;visibility:visible!important}.door,.edge,.name{display:none}</style></noscript>
 </head>
 <body>
 
-<a class="skip" href="#program">Skip to the program</a>
-
 <header class="bar">
-  <span class="bar-left">New York &middot; Season 2026&ndash;27</span>
-  <div class="bar-right">
-    <button class="pill" id="tune" type="button" aria-label="Play a tuning A, 440 hertz">
-      <span class="pill-dot" aria-hidden="true"></span><span class="pill-text">Tuning A</span>
-    </button>
-    <button class="pill" id="lights" type="button" aria-pressed="false">
-      <span class="switch" aria-hidden="true"><span></span></span><span class="pill-text" id="lights-label">House lights</span>
-    </button>
+  <div class="bar-left">
+    <a class="bar-name" href="#" data-go="home">Ananth Raman</a>
+    <a class="bar-back" href="#" data-go="home"><span aria-hidden="true">&larr;</span> Both sides</a>
   </div>
+  <nav aria-label="Links">
+    <a href="resume.pdf">CV</a>
+    <a href="https://scholar.google.com/citations?user=GpisoW8AAAAJ&amp;hl=en"><span class="m-hide">Google </span>Scholar</a>
+    <a href="https://github.com/ananthsraman">GitHub</a>
+    <a href="https://www.linkedin.com/in/ananthraman/">LinkedIn</a>
+    <a href="https://www.instagram.com/raman.trumpet/">Instagram</a>
+    <a href="mailto:ar4727@columbia.edu">Email</a>
+  </nav>
 </header>
 
-<main>
+<div class="stage" id="stage" data-view="home">
 
-  <!-- COVER -->
-  <section class="cover" aria-label="Introduction">
-    <p class="presents">Columbia University &amp; The Juilliard School present</p>
-    <h1 class="name">Ananth <em>Raman</em></h1>
-    <p class="billing">computer science <span class="amp">&amp;</span> trumpet</p>
-    <div class="ornament" aria-hidden="true">
-      <svg viewBox="0 0 220 24" width="220" height="24"><path d="M0 12 H90 M130 12 H220" stroke="currentColor" stroke-width=".8"/><path d="M110 4 L118 12 L110 20 L102 12 Z" fill="none" stroke="currentColor" stroke-width=".8"/><circle cx="110" cy="12" r="1.6" fill="currentColor"/></svg>
+  <!-- ============ COMPUTER SCIENCE (light) ============ -->
+  <section class="half cs" id="cs" aria-label="Computer science">
+    <div class="door">
+      <p class="door-k">Computer Science</p>
+      <p class="door-place">Columbia University</p>
+      <p class="door-line">Learning theory research with publications at ICML, COLT and ALT. Current interest: reasoning in language models.</p>
+      <a class="door-go" href="#cs" data-go="cs">Research and projects <span aria-hidden="true">&rarr;</span></a>
     </div>
-    <p class="lede">A student in the Columbia&ndash;Juilliard Program, studying computer science at Columbia and classical trumpet at Juilliard. I work on machine learning theory, and I'm interested in mathematical reasoning for language models.</p>
-  </section>
+    <div class="inner">
 
-  <!-- PROGRAM / TOC -->
-  <section class="program" id="program" aria-labelledby="program-h">
-    <h2 class="label" id="program-h">Program</h2>
-    <ol class="toc">
-      <li><a href="#research"><span class="num">I.</span><span class="t">Research</span><span class="tempo">Andante, con rigore</span><span class="lead" aria-hidden="true"></span><span class="pg">3 papers</span></a></li>
-      <li><a href="#projects"><span class="num">II.</span><span class="t">Projects</span><span class="tempo">Allegro</span><span class="lead" aria-hidden="true"></span><span class="pg">2 works</span></a></li>
-      <li class="interval" aria-hidden="true">Intermission</li>
-      <li><a href="#performance"><span class="num">III.</span><span class="t">Performance</span><span class="tempo">Maestoso</span><span class="lead" aria-hidden="true"></span><span class="pg">since 5th grade</span></a></li>
-      <li><a href="#about"><span class="num">IV.</span><span class="t">About the performer</span><span class="tempo">Cantabile</span><span class="lead" aria-hidden="true"></span><span class="pg">bio</span></a></li>
-      <li><a href="#encore"><span class="num enc">&#119070;</span><span class="t">Encore</span><span class="tempo">contact</span><span class="lead" aria-hidden="true"></span><span class="pg">say hello</span></a></li>
-    </ol>
-  </section>
 
-  <!-- I. RESEARCH -->
-  <section class="movement" id="research" aria-labelledby="research-h">
-    <header class="mv-head">
-      <span class="mv-num">I.</span>
-      <h2 id="research-h">Research</h2>
-      <span class="mv-tempo">Andante, con rigore</span>
-    </header>
-    <p class="mv-intro">Learning theory, advised by Prof. Ambuj Tewari at the University of Michigan, 2023&ndash;2025. The question underneath all three papers: what can a learner still figure out when the feedback it gets is partial, or partly wrong?</p>
+      <div class="room">
+        <section class="block intro">
+          <img class="portrait" src="headshot.jpg" alt="Portrait of Ananth Raman" width="720" height="540">
+          <div>
+            <p class="big">I am an undergraduate in the Columbia&ndash;Juilliard Program, studying computer science at Columbia University and trumpet performance at The Juilliard School.</p>
+            <p>My research is in learning theory. From 2023 to 2025 I worked with Prof. Ambuj Tewari at the University of Michigan on online learning and the theory of language generation, resulting in publications at ICML, COLT and ALT.</p>
+            <p>My current interests are in the theory of reasoning in language models: understanding when additional test-time computation, such as chain-of-thought, provably extends what a model can learn or generate, and how tools from learning theory apply to verifying and producing multi-step solutions.</p>
+          </div>
+        </section>
 
-    <article class="work">
-      <div class="work-line">
-        <h3><a href="https://arxiv.org/abs/2501.04179">Generation from Noisy Examples</a></h3>
-        <span class="lead" aria-hidden="true"></span>
-        <span class="venue">ICML <span class="yr">2025</span></span>
-      </div>
-      <p class="credit"><b>Ananth Raman</b>, Vinod Raman</p>
-      <details>
-        <summary>Program note</summary>
-        <p>A model sees a stream of examples of some unknown language and has to start producing new, valid strings. Now suppose an adversary slips in a finite number of wrong examples. We define what it means to generate under that kind of noise, introduce the Noisy Closure dimension to say exactly when it can be done uniformly, and show that every countable class stays generatable anyway.</p>
-      </details>
-    </article>
+        <section class="block" id="research" aria-labelledby="research-h">
+          <h2 id="research-h">Research</h2>
 
-    <article class="work">
-      <div class="work-line">
-        <h3><a href="https://arxiv.org/abs/2310.19064">Apple Tasting: Combinatorial Dimensions and Minimax Rates</a></h3>
-        <span class="lead" aria-hidden="true"></span>
-        <span class="venue">COLT <span class="yr">2024</span></span>
-      </div>
-      <p class="credit">Vinod Raman, Unique Subedi, <b>Ananth Raman</b>, Ambuj Tewari</p>
-      <details>
-        <summary>Program note</summary>
-        <p>You only learn whether an apple is good if you bite it. In apple tasting, a learner classifies a stream of items but sees the true label only when it predicts &ldquo;1.&rdquo; We show the Littlestone dimension still characterizes the agnostic case, resolving an open question, and introduce the Effective width, which pins down the realizable case and splits the possible rates into three regimes.</p>
-      </details>
-    </article>
+          <article class="pub">
+            <div class="pub-meta">ICML<br><span>2025</span></div>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2501.04179">Generation from Noisy Examples</a></h3>
+              <p class="authors"><b>Ananth Raman</b>, Vinod Raman</p>
+              <p>Extends the theory of language generation in the limit to example streams corrupted by an adversary. We introduce notions of noisy generatability, characterize uniform noisy generatability through a new combinatorial parameter, the Noisy Closure dimension, and show that every finite and countable class remains generatable in the presence of finite noise.</p>
+              <p class="links"><a href="https://arxiv.org/abs/2501.04179">arXiv:2501.04179</a></p>
+            </div>
+          </article>
 
-    <article class="work">
-      <div class="work-line">
-        <h3><a href="https://arxiv.org/abs/2308.04620">Multiclass Online Learnability under Bandit Feedback</a></h3>
-        <span class="lead" aria-hidden="true"></span>
-        <span class="venue">ALT <span class="yr">2024</span></span>
-      </div>
-      <p class="credit"><b>Ananth Raman</b>, Vinod Raman, Unique Subedi, Idan Mehalel, Ambuj Tewari</p>
-      <details>
-        <summary>Program note</summary>
-        <p>The learner guesses a label and is told only &ldquo;right&rdquo; or &ldquo;wrong,&rdquo; never the answer, and there may be infinitely many labels to choose from. We prove that a finite Bandit Littlestone dimension is exactly what makes this learnable, extending what was known for finite label sets.</p>
-      </details>
-    </article>
+          <article class="pub">
+            <div class="pub-meta">COLT<br><span>2024</span></div>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2310.19064">Apple Tasting: Combinatorial Dimensions and Minimax Rates</a></h3>
+              <p class="authors">Vinod Raman, Unique Subedi, <b>Ananth Raman</b>, Ambuj Tewari</p>
+              <p>Studies online binary classification under apple-tasting feedback, in which the true label is revealed only when the learner predicts 1. We show that the Littlestone dimension characterizes agnostic apple tasting, resolving an open question, and introduce the Effective width, which tightly characterizes the realizable setting and yields a trichotomy of minimax rates.</p>
+              <p class="links"><a href="https://arxiv.org/abs/2310.19064">arXiv:2310.19064</a></p>
+            </div>
+          </article>
 
-    <p class="aside"><a href="https://scholar.google.com/citations?user=GpisoW8AAAAJ&amp;hl=en">Google Scholar &rarr;</a></p>
-  </section>
+          <article class="pub">
+            <div class="pub-meta">ALT<br><span>2024</span></div>
+            <div>
+              <h3><a href="https://arxiv.org/abs/2308.04620">Multiclass Online Learnability under Bandit Feedback</a></h3>
+              <p class="authors"><b>Ananth Raman</b>, Vinod Raman, Unique Subedi, Idan Mehalel, Ambuj Tewari</p>
+              <p>Studies online multiclass classification under bandit feedback, where the learner observes only whether its prediction was correct, for arbitrary and possibly unbounded label spaces. We prove that finiteness of the Bandit Littlestone dimension is necessary and sufficient for bandit online learnability, extending prior results for finite label sets.</p>
+              <p class="links"><a href="https://arxiv.org/abs/2308.04620">arXiv:2308.04620</a></p>
+            </div>
+          </article>
+        </section>
 
-  <!-- II. PROJECTS -->
-  <section class="movement" id="projects" aria-labelledby="projects-h">
-    <header class="mv-head">
-      <span class="mv-num">II.</span>
-      <h2 id="projects-h">Projects</h2>
-      <span class="mv-tempo">Allegro</span>
-    </header>
+        <section class="block" id="projects" aria-labelledby="projects-h">
+          <h2 id="projects-h">Projects</h2>
 
-    <article class="work feature">
-      <div class="work-line">
-        <h3><a href="https://ananthsraman.github.io/standlight/">Standlight</a></h3>
-        <span class="lead" aria-hidden="true"></span>
-        <span class="venue">2026</span>
-      </div>
-      <p class="credit">A free, offline sheet-music reader for iPad and the web</p>
-      <p class="body">I wanted the music app I'd actually use on a stand: real folders, setlists, markings, practice and performance tools, and no account or subscription. I came up with it, chose its features from my own rehearsals and performances, and directed its development with an AI coding agent. It runs fully offline, syncs between devices, and can share an ensemble's library through Google Drive, Dropbox or OneDrive.</p>
-      <p class="links"><a href="https://ananthsraman.github.io/standlight/">Open the app &rarr;</a><a href="https://github.com/ananthsraman/standlight">Source on GitHub &rarr;</a></p>
-    </article>
+          <article class="project">
+            <div>
+              <h3><a href="https://ananthsraman.github.io/standlight/">Standlight</a></h3>
+              <p class="sub">Offline-first sheet-music reader for iPad and the web</p>
+              <p>A free, open-source score reader designed from my experience as a performing musician: nested folders, setlists, annotation, and practice and performance tools, with no account required. I conceived and directed the project, which was developed with an AI coding agent. The app runs entirely offline as a progressive web app, synchronizes between devices with conflict resolution, and supports shared ensemble libraries through Google Drive, Dropbox and OneDrive.</p>
+              <p class="links"><a href="https://ananthsraman.github.io/standlight/">Open the app</a><a href="https://github.com/ananthsraman/standlight">Source code</a></p>
+            </div>
+            <img class="shot" src="standlight.jpg" alt="Standlight on an iPad, showing an annotated Arban trumpet study and the brass marking palette" width="695" height="1000" loading="lazy">
+          </article>
 
-    <article class="work">
-      <div class="work-line">
-        <h3>Deep RL, from scratch</h3>
-        <span class="lead" aria-hidden="true"></span>
-        <span class="venue">self-study</span>
-      </div>
-      <p class="credit">Python, PyTorch</p>
-      <p class="body">Worked through OpenAI's Spinning Up and implemented six deep reinforcement learning algorithms myself: VPG, TRPO, PPO, DDPG, TD3 and SAC.</p>
-    </article>
-  </section>
+          <article class="project solo">
+            <div>
+              <h3>Deep Reinforcement Learning Implementations</h3>
+              <p class="sub">Python, PyTorch</p>
+              <p>Implementations of VPG, TRPO, PPO, DDPG, TD3 and SAC written from scratch, following OpenAI&rsquo;s Spinning Up curriculum.</p>
+            </div>
+          </article>
+        </section>
 
-  <div class="intermission" aria-hidden="true">
-    <span>Intermission</span>
-  </div>
-
-  <!-- III. PERFORMANCE -->
-  <section class="movement" id="performance" aria-labelledby="performance-h">
-    <header class="mv-head">
-      <span class="mv-num">III.</span>
-      <h2 id="performance-h">Performance</h2>
-      <span class="mv-tempo">Maestoso</span>
-    </header>
-
-    <ul class="roster">
-      <li><span class="ens">Columbia University Orchestra</span><span class="lead" aria-hidden="true"></span><span class="yrs">2026&ndash;</span></li>
-      <li><span class="ens">New York Youth Symphony</span><span class="lead" aria-hidden="true"></span><span class="yrs">2026&ndash;</span></li>
-      <li><span class="ens">National Youth Orchestra of the USA <i>Carnegie Hall</i></span><span class="lead" aria-hidden="true"></span><span class="yrs">2025</span></li>
-      <li><span class="ens">NYO2 <i>Carnegie Hall</i></span><span class="lead" aria-hidden="true"></span><span class="yrs">2024</span></li>
-      <li><span class="ens">Principal trumpet, New Jersey Youth Symphony</span><span class="lead" aria-hidden="true"></span><span class="yrs">2023&ndash;26</span></li>
-      <li><span class="ens">Principal trumpet, NAfME All-Eastern &amp; NJMEA All-State</span><span class="lead" aria-hidden="true"></span><span class="yrs">2022&ndash;26</span></li>
-    </ul>
-
-    <p class="note">With NYO-USA in 2025 I played at Carnegie Hall under Gianandrea Noseda, with violinist Ray Chen, and toured East Asia. The year before, NYO2 played Carnegie Hall's World Orchestra Week and the Meyerson Symphony Center under Teddy Abrams.</p>
-  </section>
-
-  <!-- IV. ABOUT -->
-  <section class="movement" id="about" aria-labelledby="about-h">
-    <header class="mv-head">
-      <span class="mv-num">IV.</span>
-      <h2 id="about-h">About the performer</h2>
-      <span class="mv-tempo">Cantabile</span>
-    </header>
-
-    <div class="bio">
-      <figure class="portrait">
-        <img src="headshot.jpg" alt="Ananth Raman" width="720" height="540" loading="lazy">
-      </figure>
-      <div class="bio-text">
-        <p><span class="dropcap">A</span>nanth Raman grew up in Bridgewater, New Jersey, and started the trumpet in fifth grade. He has since performed across the United States, Italy and East Asia and held principal chairs in regional and national ensembles. At Juilliard he studies with Christopher Martin.</p>
-        <p>Before college he spent two years doing learning theory research with Prof. Ambuj Tewari at the University of Michigan, which led to papers at ICML, COLT and ALT. He graduated as valedictorian of Bridgewater-Raritan High School, is a National Merit Scholar, and qualified for the AIME four times.</p>
+        <footer class="room-foot">&copy; 2026 Ananth Raman &middot; <a href="mailto:ar4727@columbia.edu">ar4727@columbia.edu</a></footer>
       </div>
     </div>
+    <button class="edge" type="button" data-go="cs" tabindex="-1" aria-hidden="true"><span>Computer Science</span></button>
   </section>
 
-  <!-- ENCORE -->
-  <section class="movement encore" id="encore" aria-labelledby="encore-h">
-    <header class="mv-head">
-      <span class="mv-num">&#119070;</span>
-      <h2 id="encore-h">Encore</h2>
-      <span class="mv-tempo">a piacere</span>
-    </header>
-    <p class="encore-line">The best way to reach me is email: <a href="mailto:ar4727@columbia.edu">ar4727@columbia.edu</a></p>
-    <ul class="contacts">
-      <li><a href="resume.pdf">Resume</a></li>
-      <li><a href="https://github.com/ananthsraman">GitHub</a></li>
-      <li><a href="https://scholar.google.com/citations?user=GpisoW8AAAAJ&amp;hl=en">Google Scholar</a></li>
-      <li><a href="https://www.instagram.com/raman.trumpet/">Instagram</a></li>
-    </ul>
+  <!-- ============ TRUMPET (dark) ============ -->
+  <section class="half music" id="music" aria-label="Trumpet">
+    <div class="door">
+      <p class="door-k">Trumpet</p>
+      <p class="door-place">The Juilliard School</p>
+      <p class="door-line">Studying with Christopher Martin. Alumnus of the National Youth Orchestra of the USA.</p>
+      <a class="door-go" href="#music" data-go="music">Performance <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="inner">
+
+
+      <div class="room">
+        <section class="block intro solo-text">
+          <p class="big">I study trumpet performance at The Juilliard School with Christopher Martin.</p>
+          <p>I began playing trumpet in fifth grade and have since performed across the United States, Italy and East Asia, holding principal positions in regional and national ensembles. With the National Youth Orchestra of the USA, I performed under Gianandrea Noseda with violinist Ray Chen and toured East Asia.</p>
+        </section>
+
+        <section class="block" aria-labelledby="perf-h">
+          <h2 id="perf-h">Ensembles</h2>
+          <table class="roster">
+            <tbody>
+              <tr><td class="yr">2026&ndash;</td><td>Columbia University Orchestra</td><td class="role">Trumpet</td></tr>
+              <tr><td class="yr">2026&ndash;</td><td>New York Youth Symphony</td><td class="role">Trumpet</td></tr>
+              <tr><td class="yr">2025</td><td>National Youth Orchestra of the USA<span class="detail">Gianandrea Noseda, conductor, with Ray Chen; tour of East Asia</span></td><td class="role">Trumpet</td></tr>
+              <tr><td class="yr">2024</td><td>NYO2<span class="detail">Teddy Abrams, conductor</span></td><td class="role">Trumpet</td></tr>
+              <tr><td class="yr">2023&ndash;26</td><td>New Jersey Youth Symphony</td><td class="role">Principal</td></tr>
+              <tr><td class="yr">2022&ndash;26</td><td>NAfME All-Eastern and NJMEA All-State</td><td class="role">Principal</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <footer class="room-foot">&copy; 2026 Ananth Raman &middot; <a href="mailto:ar4727@columbia.edu">ar4727@columbia.edu</a></footer>
+      </div>
+    </div>
+    <button class="edge" type="button" data-go="music" tabindex="-1" aria-hidden="true"><span>Trumpet</span></button>
   </section>
 
-</main>
+  <!-- Name across the seam: inverts itself on each side -->
+  <h1 class="name" aria-label="Ananth Raman"><span>Ananth</span> <span>Raman</span></h1>
+</div>
 
-<footer class="foot">
-  <p>Please silence your phone. Photography permitted.</p>
-  <p>&copy; 2026 Ananth Raman</p>
-</footer>
-
-<script src="main.js"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
