@@ -10,7 +10,11 @@
     if (!view || !(view in { home: 1, cs: 1, music: 1 })) view = 'home';
     stage.dataset.view = view;
     document.body.dataset.view = view;
-    if (view === 'home') { if (typeof rest === 'function' && marks) setSeam(marks.gap); } else document.body.dataset.squeeze = '';
+    if (view === 'home') {
+      if (marks) setSeam(marks.gap);
+      // back on the split: the side under the cursor slides over, as if it had just moved there
+      if (lastMove) setTimeout(() => document.dispatchEvent(new PointerEvent('pointermove', { clientX: lastMove.clientX, clientY: lastMove.clientY, pointerType: 'mouse' })), 60);
+    } else document.body.dataset.squeeze = '';
     document.querySelectorAll('.half').forEach(h => {
       const open = h.id === view;
       h.querySelector('.inner').scrollTop = open ? h.querySelector('.inner').scrollTop : 0;
@@ -67,7 +71,9 @@
     if (marks) setSeam(marks.gap); else { document.body.style.removeProperty('--lean'); document.body.dataset.squeeze = ''; } }
 
   // Listen on the whole page so the header, which sits above the stage, doesn't reset it.
+  let lastMove = null;
   document.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') lastMove = e;
     if (e.pointerType !== 'mouse' || stage.dataset.view !== 'home' || !marks) return;
     const x = e.clientX / innerWidth;  // 0 = left edge, 1 = right edge
     // Three zones: the middle third shows both sides; entering the left or right
