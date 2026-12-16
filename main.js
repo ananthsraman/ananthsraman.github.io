@@ -5,7 +5,8 @@
   const stage = document.getElementById('stage');
   const views = { cs: 'cs', research: 'cs', projects: 'cs', music: 'music' };
 
-  function show(view, push) {
+  function show(view, push, how) {
+    document.body.dataset.enter = how || '';
     if (!view || !(view in { home: 1, cs: 1, music: 1 })) view = 'home';
     stage.dataset.view = view;
     document.body.dataset.view = view;
@@ -62,7 +63,7 @@
     // A side narrower than its label fades the label out rather than cutting it off.
     document.body.dataset.squeeze = !marks ? '' : seam < marks.csNeed ? 'cs' : seam > 100 - marks.musicNeed ? 'music' : '';
   }
-  function rest() { zone = 'mid';
+  function rest() { zone = 'mid'; document.body.dataset.zone = 'mid';
     if (marks) setSeam(marks.gap); else { document.body.style.removeProperty('--lean'); document.body.dataset.squeeze = ''; } }
 
   // Listen on the whole page so the header, which sits above the stage, doesn't reset it.
@@ -78,9 +79,44 @@
     else if (x > 2 / 3 + pad) zone = 'music';
     else if (x > 1 / 3 + pad && x < 2 / 3 - pad) zone = 'mid';
     // otherwise the cursor is in a boundary band: keep the current zone
+    document.body.dataset.zone = zone;
     const seam = zone === 'cs' ? marks.right : zone === 'music' ? marks.left : marks.gap;
     setSeam(seam);
   });
+  // Once a side has slid over, scrolling down opens it, straight into its content.
+  // For a moment after, further wheel movement is held so a trackpad flick
+  // doesn't carry the content past its top while it slides in.
+  let holdUntil = 0;
+  addEventListener('wheel', e => {
+    if (Date.now() < holdUntil) { e.preventDefault(); return; }
+    if (stage.dataset.view !== 'home' || !marks || zone === 'mid' || e.deltaY <= 4) return;
+    e.preventDefault();
+    holdUntil = Date.now() + 800;
+    show(zone, true, 'scroll');
+  }, { passive: false });
+
+  // Each side has a slim scroll indicator. On the landing it appears when that side
+  // slides over, sized to the side's real content and nudging down as a hint; once
+  // the side is open, the same indicator tracks the scroll position.
+  function sizeCues() {
+    document.querySelectorAll('.half').forEach(h => {
+      const inner = h.querySelector('.inner'), room = h.querySelector('.room');
+      const ratio = Math.min(1, inner.clientHeight / Math.max(1, room.offsetHeight));
+      h.style.setProperty('--cue-size', (ratio * 100).toFixed(2) + '%');
+      h.dataset.scrolls = ratio < 0.98 ? 'yes' : 'no';
+    });
+  }
+  document.querySelectorAll('.half').forEach(h => {
+    const inner = h.querySelector('.inner');
+    inner.addEventListener('scroll', () => {
+      const max = inner.scrollHeight - inner.clientHeight;
+      h.style.setProperty('--cue-pos', max > 0 ? (inner.scrollTop / max).toFixed(4) : 0);
+    }, { passive: true });
+  });
+  addEventListener('resize', sizeCues);
+  addEventListener('load', sizeCues);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(sizeCues);
+
   // Only return to rest when the cursor leaves the window.
   document.documentElement.addEventListener('mouseleave', () => { if (stage.dataset.view === 'home') rest(); });
   addEventListener('resize', () => { measure(); if (stage.dataset.view === 'home') rest(); });
