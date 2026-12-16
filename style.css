@@ -130,7 +130,7 @@ body[data-view="music"] .music .room { opacity: 1; visibility: visible; transiti
 
 .intro { display: grid; grid-template-columns: 170px 1fr; gap: 40px; align-items: start; }
 .portrait { width: 170px; height: 212px; object-fit: cover; object-position: 50% 18%; display: block; border-radius: 2px; }
-.portrait.photo { object-position: 45% 40%; }
+.portrait.photo { object-position: 50% 30%; }
 
 
 .pub { display: grid; grid-template-columns: 84px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
