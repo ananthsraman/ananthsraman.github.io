@@ -4,7 +4,8 @@
   --ink: #1c1b18;
   --ink-2: #55524b;
   --ink-3: #8c887f;
-  --rule: #e2ddd2;
+  --rule: #dde2e6;
+  --cs-open: #edf0f2;
   /* trumpet side: the sunset */
   --dusk: #f8efe7;
   --m-ink: #2a211c;
@@ -57,7 +58,8 @@ body[data-view="cs"] .bar-back, body[data-view="music"] .bar-back { opacity: .8;
 /* ---------- stage ---------- */
 .stage { position: fixed; inset: 0; }
 .half { position: absolute; top: 0; bottom: 0; overflow: hidden; transition: width var(--t) var(--ease), left var(--t) var(--ease), height var(--t) var(--ease), top var(--t) var(--ease); }
-.half.cs    { left: 0; width: var(--seam); background: var(--paper); color: var(--ink); }
+.half.cs    { left: 0; width: var(--seam); color: var(--ink);
+  background: linear-gradient(to bottom, #dfe6ec 0%, #e8ebec 45%, #f2f0ea 100%); }
 .half.music {
   left: var(--seam); right: 0; color: var(--m-ink);
   background: linear-gradient(to bottom, #e9e5ec 0%, #f1e2dc 45%, #f6d6bc 100%);
@@ -232,3 +234,12 @@ body[data-view="music"] .half.music::after { opacity: 1; transition-delay: .3s; 
 .half.music > * { position: relative; }
 .half.music > .inner, .half.music > .door, .half.music > .edge { position: absolute; }
 .half.music > .inner { z-index: 1; }
+
+/* the computer science side settles to plain paper when open, like the trumpet side */
+.half.cs::after { content: ""; position: absolute; inset: 0; background: var(--cs-open); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+body[data-view="cs"] .half.cs::after { opacity: 1; transition-delay: .3s; }
+.half.cs > .inner { z-index: 1; }
+
+/* headshot: its white background takes on the page color */
+body[data-view="cs"] .cs .inner, body[data-view="cs"] .cs .room { background: var(--cs-open); }
+.cs .portrait { mix-blend-mode: multiply; filter: brightness(1.045); }

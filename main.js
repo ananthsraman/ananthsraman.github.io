@@ -37,13 +37,15 @@
   });
 
   // Middle of the screen: even split. Toward an edge: that side widens, up to 72%.
-  stage.addEventListener('pointermove', e => {
+  // Listen on the whole page so the header, which sits above the stage, doesn't reset it.
+  document.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || stage.dataset.view !== 'home' || innerWidth <= 760) return;
     const x = e.clientX / innerWidth;
     const seam = 50 + (x - 0.5) * -44;  // cursor left -> computer science grows
     document.body.style.setProperty('--lean', (100 - Math.min(72, Math.max(28, 100 - seam))).toFixed(2) + '%');
   });
-  stage.addEventListener('pointerleave', () => document.body.style.removeProperty('--lean'));
+  // Only re-center when the cursor leaves the window.
+  document.documentElement.addEventListener('mouseleave', () => document.body.style.removeProperty('--lean'));
 
   document.querySelectorAll('[data-go]').forEach(el => {
     el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); show(el.dataset.go, true); });
