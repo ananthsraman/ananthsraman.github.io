@@ -23,7 +23,7 @@
   --pad: clamp(20px, 3.6vw, 52px);
 }
 
-body[data-view="home"] { --seam: var(--lean, 50%); --t: .5s; --ease: cubic-bezier(.2, .7, .2, 1); }
+body[data-view="home"] { --seam: var(--lean, 50%); --t: 1.15s; --ease: cubic-bezier(.65, 0, .35, 1); }
 body[data-view="cs"]    { --seam: calc(100% - var(--edge)); }
 body[data-view="music"] { --seam: var(--edge); }
 

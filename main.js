@@ -40,7 +40,7 @@
   // and "Raman"; moving the cursor to one side carries it out to the name's
   // far edge, so that side's color covers the whole name.
   const nameText = document.querySelector('.name-a .name').firstChild;
-  let marks = null;  // { left, gap, right } as percentages of the window width
+  let marks = null, zone = 'mid';  // { left, gap, right } as percentages of the window width
   function measure() {
     if (innerWidth <= 760) { marks = null; return; }
     const r = document.createRange(), t = nameText.textContent, sp = t.indexOf(' ');
@@ -49,7 +49,10 @@
     r.setStart(nameText, sp + 1); r.setEnd(nameText, t.length);
     const b = r.getBoundingClientRect();
     const pct = v => v / innerWidth * 100;
-    marks = { left: pct(a.left) - 1.5, gap: pct((a.right + b.left) / 2), right: pct(b.right) + 1.5 };
+    // Toward a side, the seam travels all the way until the other side is just the
+    // folded strip, previewing the open view (it used to stop at the name's edges).
+    const strip = pct(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge')) || 64);
+    marks = { left: strip, gap: pct((a.right + b.left) / 2), right: 100 - strip };
     // how wide each side must be to show its description in full
     const need = (sel, side) => { const d = document.querySelector(sel); return pct(d.offsetWidth + 2 * (parseFloat(getComputedStyle(d)[side]) || 0)); };
     marks.csNeed = need('.cs .door', 'left'); marks.musicNeed = need('.music .door', 'right');
@@ -59,21 +62,23 @@
     // A side narrower than its label fades the label out rather than cutting it off.
     document.body.dataset.squeeze = !marks ? '' : seam < marks.csNeed ? 'cs' : seam > 100 - marks.musicNeed ? 'music' : '';
   }
-  function rest() { if (marks) setSeam(marks.gap); else { document.body.style.removeProperty('--lean'); document.body.dataset.squeeze = ''; } }
+  function rest() { zone = 'mid';
+    if (marks) setSeam(marks.gap); else { document.body.style.removeProperty('--lean'); document.body.dataset.squeeze = ''; } }
 
   // Listen on the whole page so the header, which sits above the stage, doesn't reset it.
   document.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse' || stage.dataset.view !== 'home' || !marks) return;
     const x = e.clientX / innerWidth;  // 0 = left edge, 1 = right edge
-    // In the middle third the seam drifts gently (a quarter of its travel), so both
-    // descriptions stay in view; past it, it moves faster out to the name's edge.
-    const calm = 1 / 6, gentle = 0.25, d = Math.abs(x - 0.5);
-    let k;
-    if (d <= calm) k = gentle * (d / calm);
-    else { const t = Math.min(1, (d - calm) / (0.5 - calm - 0.04)); k = gentle + (1 - gentle) * t * t * (3 - 2 * t); }
-    // cursor left -> computer science grows -> seam moves right, to the name's right edge
-    const seam = x < 0.5 ? marks.gap + k * (marks.right - marks.gap)
-                         : marks.gap - k * (marks.gap - marks.left);
+    // Three zones: the middle third shows both sides; entering the left or right
+    // third sends that side all the way across on its own. A small overlap at the
+    // boundaries keeps it from flickering when the cursor sits right on one.
+    const pad = 0.02;
+    if (e.clientY < document.querySelector('.bar-a').offsetHeight) return;  // the header doesn't switch sides
+    if (x < 1 / 3 - pad) zone = 'cs';
+    else if (x > 2 / 3 + pad) zone = 'music';
+    else if (x > 1 / 3 + pad && x < 2 / 3 - pad) zone = 'mid';
+    // otherwise the cursor is in a boundary band: keep the current zone
+    const seam = zone === 'cs' ? marks.right : zone === 'music' ? marks.left : marks.gap;
     setSeam(seam);
   });
   // Only return to rest when the cursor leaves the window.
