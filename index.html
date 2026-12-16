@@ -11,13 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23edebe4'/%3E%3Crect x='16' width='16' height='32' fill='%230e0e0d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=4">
-<noscript><style>body{overflow:auto}.stage,.half,.inner{position:static!important;width:auto!important;height:auto!important}.room{opacity:1!important;visibility:visible!important}.door,.edge,.name{display:none}</style></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23f4f1ea'/%3E%3Crect x='16' width='16' height='32' fill='%23f3d3b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=7">
+<noscript><style>body{overflow:auto}.stage,.half,.inner{position:static!important;width:auto!important;height:auto!important}.room{opacity:1!important;visibility:visible!important}.door,.edge,.name-layer,.bar-b{display:none}</style></noscript>
 </head>
 <body>
 
-<header class="bar">
+<header class="bar bar-a">
   <div class="bar-left">
     <a class="bar-name" href="#" data-go="home">Ananth Raman</a>
     <a class="bar-back" href="#" data-go="home"><span aria-hidden="true">&larr;</span> Both sides</a>
@@ -31,6 +31,20 @@
     <a href="mailto:ar4727@columbia.edu">Email</a>
   </nav>
 </header>
+<div class="bar bar-b" aria-hidden="true">
+  <div class="bar-left">
+    <a tabindex="-1" class="bar-name" href="#" data-go="home">Ananth Raman</a>
+    <a tabindex="-1" class="bar-back" href="#" data-go="home"><span aria-hidden="true">&larr;</span> Both sides</a>
+  </div>
+  <nav>
+    <a tabindex="-1" href="resume.pdf">CV</a>
+    <a tabindex="-1" href="https://scholar.google.com/citations?user=GpisoW8AAAAJ&amp;hl=en"><span class="m-hide">Google </span>Scholar</a>
+    <a tabindex="-1" href="https://github.com/ananthsraman">GitHub</a>
+    <a tabindex="-1" href="https://www.linkedin.com/in/ananthraman/">LinkedIn</a>
+    <a tabindex="-1" href="https://www.instagram.com/raman.trumpet/">Instagram</a>
+    <a tabindex="-1" href="mailto:ar4727@columbia.edu">Email</a>
+  </nav>
+</div>
 
 <div class="stage" id="stage" data-view="home">
 
@@ -129,9 +143,12 @@
 
 
       <div class="room">
-        <section class="block intro solo-text">
+        <section class="block intro">
+          <img class="portrait photo" src="rooftop-portrait.jpg" alt="Ananth Raman holding his trumpet on a rooftop at sunset" width="825" height="1100" loading="lazy">
+          <div>
           <p class="big">I study trumpet performance at The Juilliard School with Christopher Martin.</p>
           <p>I began playing trumpet in fifth grade and have since performed across the United States, Italy and East Asia, holding principal positions in regional and national ensembles. With the National Youth Orchestra of the USA, I performed under Gianandrea Noseda with violinist Ray Chen and toured East Asia.</p>
+          </div>
         </section>
 
         <section class="block" aria-labelledby="perf-h">
@@ -154,10 +171,11 @@
     <button class="edge" type="button" data-go="music" tabindex="-1" aria-hidden="true"><span>Trumpet</span></button>
   </section>
 
-  <!-- Name across the seam: inverts itself on each side -->
-  <h1 class="name" aria-label="Ananth Raman"><span>Ananth</span> <span>Raman</span></h1>
+  <!-- Name across the seam: one copy per side, each clipped at the seam -->
+  <div class="name-layer name-a"><h1 class="name">Ananth Raman</h1></div>
+  <div class="name-layer name-b" aria-hidden="true"><p class="name">Ananth Raman</p></div>
 </div>
 
-<script src="main.js?v=4"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>

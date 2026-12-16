@@ -1,5 +1,5 @@
 // Split screen: computer science on the left, trumpet on the right.
-// Hovering a side leans the seam toward it; choosing a side opens it and
+// On the landing the seam follows the cursor, so the side you move toward grows; choosing a side opens it and
 // folds the other into a strip you can click to switch back.
 (function () {
   const stage = document.getElementById('stage');
@@ -9,7 +9,7 @@
     if (!view || !(view in { home: 1, cs: 1, music: 1 })) view = 'home';
     stage.dataset.view = view;
     document.body.dataset.view = view;
-    delete stage.dataset.lean;
+    document.body.style.removeProperty('--lean');
     document.querySelectorAll('.half').forEach(h => {
       const open = h.id === view;
       h.querySelector('.inner').scrollTop = open ? h.querySelector('.inner').scrollTop : 0;
@@ -34,11 +34,16 @@
       e.preventDefault();
       show(h.id, true);
     });
-    h.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'mouse' && stage.dataset.view === 'home') stage.dataset.lean = h.id;
-    });
   });
-  stage.addEventListener('pointerleave', () => delete stage.dataset.lean);
+
+  // Middle of the screen: even split. Toward an edge: that side widens, up to 72%.
+  stage.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || stage.dataset.view !== 'home' || innerWidth <= 760) return;
+    const x = e.clientX / innerWidth;
+    const seam = 50 + (x - 0.5) * -44;  // cursor left -> computer science grows
+    document.body.style.setProperty('--lean', (100 - Math.min(72, Math.max(28, 100 - seam))).toFixed(2) + '%');
+  });
+  stage.addEventListener('pointerleave', () => document.body.style.removeProperty('--lean'));
 
   document.querySelectorAll('[data-go]').forEach(el => {
     el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); show(el.dataset.go, true); });
