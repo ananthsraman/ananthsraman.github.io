@@ -243,3 +243,6 @@ body[data-view="cs"] .half.cs::after { opacity: 1; transition-delay: .3s; }
 /* headshot: its white background takes on the page color */
 body[data-view="cs"] .cs .inner, body[data-view="cs"] .cs .room { background: var(--cs-open); }
 .cs .portrait { mix-blend-mode: multiply; filter: brightness(1.045); }
+
+/* a side squeezed narrower than its label hides the label */
+body[data-squeeze="cs"] .cs .door, body[data-squeeze="music"] .music .door { opacity: 0; }
