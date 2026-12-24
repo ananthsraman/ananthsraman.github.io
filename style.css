@@ -272,18 +272,12 @@ body[data-enter="scroll"][data-view="music"] .music .inner { transition-delay: 0
   top: calc((100% - var(--cue-size)) * var(--cue-pos));
   background: currentColor; opacity: .38;
 }
-.cue-label {
-  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
-  font: 400 12px/1 var(--mono); white-space: nowrap; opacity: 0; transition: opacity .35s ease;
-}
 .cs .cue { color: var(--ink); }
 .music .cue { color: var(--m-ink); }
 
 /* landing: the side that has slid over shows the hint, nudging downward */
 body[data-view="home"][data-zone="cs"] .cs[data-scrolls="yes"] .cue,
 body[data-view="home"][data-zone="music"] .music[data-scrolls="yes"] .cue { opacity: 1; transition-delay: .7s; }
-body[data-view="home"][data-zone="cs"] .cs .cue-label,
-body[data-view="home"][data-zone="music"] .music .cue-label { opacity: .7; transition-delay: .9s; }
 body[data-view="home"] .cue-thumb { animation: cue-nudge 2.4s cubic-bezier(.45, 0, .25, 1) infinite; }
 @keyframes cue-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(22px); } }
 
