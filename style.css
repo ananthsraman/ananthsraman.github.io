@@ -266,8 +266,9 @@ body[data-enter="scroll"][data-view="music"] .music .inner { transition-delay: 0
 /* ---------- scroll indicator: a hint on the landing, a position marker once open ---------- */
 .inner { scrollbar-width: none; }
 .inner::-webkit-scrollbar { display: none; }
+/* defaults live on .half, where main.js sets the real values; on .cue they would override them */
+.half { --cue-size: 30%; --cue-pos: 0; }
 .cue {
-  --cue-size: 30%; --cue-pos: 0;
   position: absolute; z-index: 4; right: 6px; top: 72px; bottom: 18px; width: 3px;
   pointer-events: none; opacity: 0; transition: opacity .35s ease;
 }
