@@ -15,6 +15,10 @@
       // back on the split: the side under the cursor slides over, as if it had just moved there
       if (lastMove) setTimeout(() => document.dispatchEvent(new PointerEvent('pointermove', { clientX: lastMove.clientX, clientY: lastMove.clientY, pointerType: 'mouse' })), 60);
     } else document.body.dataset.squeeze = '';
+    // the header's Email link: Juilliard while the trumpet side is open, Columbia otherwise
+    document.querySelectorAll('.bar nav a[href^="mailto:"]').forEach(a => {
+      a.href = 'mailto:' + (view === 'music' ? 'ananth.raman@juilliard.edu' : 'ar4727@columbia.edu');
+    });
     document.querySelectorAll('.half').forEach(h => {
       const open = h.id === view;
       h.querySelector('.inner').scrollTop = open ? h.querySelector('.inner').scrollTop : 0;
