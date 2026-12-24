@@ -11,7 +11,7 @@
     stage.dataset.view = view;
     document.body.dataset.view = view;
     if (view === 'home') {
-      if (marks) setSeam(marks.gap);
+      rest();
       // back on the split: the side under the cursor slides over, as if it had just moved there
       if (lastMove) setTimeout(() => document.dispatchEvent(new PointerEvent('pointermove', { clientX: lastMove.clientX, clientY: lastMove.clientY, pointerType: 'mouse' })), 60);
     } else document.body.dataset.squeeze = '';

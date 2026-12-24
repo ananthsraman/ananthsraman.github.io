@@ -175,6 +175,11 @@ body[data-view="music"] .music .room { opacity: 1; visibility: visible; transiti
 .edge span { writing-mode: vertical-rl; transform: rotate(180deg); font: 400 13px/1 var(--mono); white-space: nowrap; }
 body[data-view="music"] .cs .edge,
 body[data-view="cs"] .music .edge { opacity: 1; pointer-events: auto; transition-delay: .5s; }
+/* on the split, a side that has slid over leaves the other as a labelled strip too */
+@media (min-width: 761px) {
+  body[data-view="home"][data-zone="music"] .cs .edge,
+  body[data-view="home"][data-zone="cs"] .music .edge { opacity: 1; transition-delay: .6s; }
+}
 .edge:hover span { text-decoration: underline; text-underline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
