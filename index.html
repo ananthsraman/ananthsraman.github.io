@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='16' height='32' fill='%23dfe6ec'/%3E%3Crect x='16' width='16' height='32' fill='%23f3d3b8'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <noscript><style>body{overflow:auto}.stage,.half,.inner{position:static!important;width:auto!important;height:auto!important}.room{opacity:1!important;visibility:visible!important}.door,.edge,.name-layer,.bar-b{display:none}</style></noscript>
 </head>
 <body>
@@ -75,8 +75,9 @@
             <div class="pub-meta">ICML<br><span>2025</span></div>
             <div>
               <h3><a href="https://arxiv.org/abs/2501.04179">Generation from Noisy Examples</a></h3>
-              <p class="authors"><b>Ananth Raman</b>, Vinod Raman</p>
-              <p>Extends the theory of language generation in the limit to example streams corrupted by an adversary. We introduce notions of noisy generatability, characterize uniform noisy generatability through a new combinatorial parameter, the Noisy Closure dimension, and show that every finite and countable class remains generatable in the presence of finite noise.</p>
+              <p class="authors"><b>Ananth Raman</b>, Vinod Raman <span class="role-note">Co-first author</span></p>
+              <p class="plain">Suppose you&rsquo;re learning a language just by listening, and some of the sentences you hear are wrong. Nobody tells you which ones. Could you still learn to say new things correctly? Surprisingly often, yes, as long as the mistakes eventually stop.</p>
+              <p class="tech">Extends language generation in the limit to streams where an adversary inserts finitely many negative examples. A class is uniformly noise-dependent generatable exactly when its Noisy Closure dimension is finite at every noise level, and every countable class remains generatable in the limit.</p>
               <p class="links"><a href="https://arxiv.org/abs/2501.04179">arXiv:2501.04179</a></p>
             </div>
           </article>
@@ -86,7 +87,8 @@
             <div>
               <h3><a href="https://arxiv.org/abs/2310.19064">Apple Tasting: Combinatorial Dimensions and Minimax Rates</a></h3>
               <p class="authors">Vinod Raman, Unique Subedi, <b>Ananth Raman</b>, Ambuj Tewari</p>
-              <p>Studies online binary classification under apple-tasting feedback, in which the true label is revealed only when the learner predicts 1. We show that the Littlestone dimension characterizes agnostic apple tasting, resolving an open question, and introduce the Effective width, which tightly characterizes the realizable setting and yields a trichotomy of minimax rates.</p>
+              <p class="plain">The only way to check an apple is to bite into it. Leave it on the table and you&rsquo;ll never find out what you missed. How do you learn when only saying yes teaches you anything?</p>
+              <p class="tech">Online binary classification where the true label is revealed only when the learner predicts 1. In the agnostic setting, the Littlestone dimension determines the minimax regret up to a logarithmic factor, resolving an open question. In the realizable setting, the Effective width determines whether expected mistakes stay constant, grow like &radic;T or grow linearly.</p>
               <p class="links"><a href="https://arxiv.org/abs/2310.19064">arXiv:2310.19064</a></p>
             </div>
           </article>
@@ -95,8 +97,9 @@
             <div class="pub-meta">ALT<br><span>2024</span></div>
             <div>
               <h3><a href="https://arxiv.org/abs/2308.04620">Multiclass Online Learnability under Bandit Feedback</a></h3>
-              <p class="authors"><b>Ananth Raman</b>, Vinod Raman, Unique Subedi, Idan Mehalel, Ambuj Tewari</p>
-              <p>Studies online multiclass classification under bandit feedback, where the learner observes only whether its prediction was correct, for arbitrary and possibly unbounded label spaces. We prove that finiteness of the Bandit Littlestone dimension is necessary and sufficient for bandit online learnability, extending prior results for finite label sets.</p>
+              <p class="authors"><b>Ananth Raman</b>, Vinod Raman, Unique Subedi, Idan Mehalel, Ambuj Tewari <span class="role-note">First author</span></p>
+              <p class="plain">Imagine a quiz with no limit on how many different answers there could be. Guess wrong and all you hear is &ldquo;wrong&rdquo;, never what the answer was. We worked out exactly when you can still learn.</p>
+              <p class="tech">Online multiclass classification where the learner sees only whether its prediction was correct. Finiteness of the Bandit Littlestone dimension is necessary and sufficient for online learnability under this feedback, even with unbounded label spaces.</p>
               <p class="links"><a href="https://arxiv.org/abs/2308.04620">arXiv:2308.04620</a></p>
             </div>
           </article>
