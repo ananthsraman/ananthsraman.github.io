@@ -140,3 +140,15 @@
   addEventListener('popstate', fromHash);
   fromHash();
 })();
+
+/* a concert moves from Upcoming to Past the day after it happens */
+(function () {
+  var up = document.getElementById('upcoming'), past = document.getElementById('past');
+  if (!up || !past) return;
+  var d = new Date();
+  var today = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  Array.prototype.slice.call(up.children).forEach(function (li) {
+    if (li.dataset.date < today) past.insertBefore(li, past.firstChild);
+  });
+  if (!up.children.length) { up.previousElementSibling.remove(); up.remove(); }
+})();
